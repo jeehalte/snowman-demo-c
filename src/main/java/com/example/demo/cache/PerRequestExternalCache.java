@@ -26,6 +26,7 @@ public class PerRequestExternalCache {
   public Map<String, Object> get() {
     CompletableFuture<Map<String, Object>> f = future;
     if (f != null) {
+        System.out.println("========== Returning Cached Item ===========");
       return f.join();
     }
 
